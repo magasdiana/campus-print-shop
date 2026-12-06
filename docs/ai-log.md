@@ -4,13 +4,12 @@ One short entry per lab — a few honest lines are enough.
 If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
 Never give an AI tool passwords, keys or other people's personal data.
 
-## Lab 1 — TODO: date
+## Lab 1 — 6.12.2026
 
-| | |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
+| **Tool** | Claude |
+| **What I asked** | Свою версію головного README (опис системи, таблицю фактів, BR-1 і BR-2) я написала сама й закомітила до звернення до ШІ. Потім дала її Claude на перевірку з проханням знайти помилки, а також уточнювала незрозумілі місця завдання. Для діаграми й специфікації просила приклади й пропозиції, щоб глибше зрозуміти структуру лаби. |
+| **What I accepted** | Виправлення формулювань у README: замінила «заявки» на «замовлення» (бо скрізь використовується PrintOrder), переписала BR-2, виправила стиль стану й назв. Прийняла пропозицію про п'ять use cases і чотири extensions, перевірила їх за чек-листом з опису лаби й за діаграмою PlantUML, яку відрендерила сама. |
+| **What I rejected, and why** | Початкові пропозиції ШІ щодо діаграми й специфікації я не взяла без змін. Частину формулювань (назви use cases, кроки сценарію й extensions) я відхилила й переробила сама. Остаточну версію README та специфікації я узгодила зі своєю системою й перевірила за чек-листом з опису лаби. |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
