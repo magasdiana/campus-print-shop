@@ -31,4 +31,13 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | надіслала Claude свій файл `docs/3-behavior/README.md` на перевірку за методичкою, прикладом TopicBoard . |
 | **What I accepted** | Врахувала рекомендації щодо діаграм, таблиці «стан × подія» та знахідок F1, F2. |
 | **What I rejected, and why** | Не приймала всі запропоновані зміни автоматично, а перевіряла їх і залишала лише ті, що відповідали моїй системі . |
+
+## Lab 4 — 7.12.2026
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Допомога з експортом діаграм у SVG,  перевірка `workspace.dsl`. |
+| **What I accepted** | Взяла покрокову інструкцію з експорту та коміту файлів, а також зауваження щодо  `workspace.dsl`. |
+| **What I rejected, and why** | Не стала  переписувати логіку чи вигадувати зайві сервіси, які не відповідають моїй моделі та вимогам завдання. |
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
