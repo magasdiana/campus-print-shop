@@ -1,30 +1,30 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Print shop on campus" "Online ordering and payment of printouts for the campus print shop." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        customer = person "Customer" "Orders printouts, pays for them and follows their status"
+        operator = person "Operator" "Prints paid orders and hands the printouts over"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        printShop = softwareSystem "Print shop on campus" "Orders, payments and the queue of printouts of one campus print shop" {
+            webApp = container "Web App" "Pages where customers order and operators work with the queue" "HTML, JavaScript" "Browser"
+            api = container "API" "Business rules of orders and payments, and the REST API" "Python"
+            database = container "Database" "Orders, print items, paper formats, payments and people" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        paymentProvider = softwareSystem "Payment Provider" "Takes online payments and refunds them" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        customer -> webApp "Places orders, pays and follows their status with"
+        operator -> webApp "Takes orders from the queue and hands them over with"
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> paymentProvider "Requests payments and refunds through" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext printShop "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container printShop "containers" {
             include *
             autolayout tb
         }
