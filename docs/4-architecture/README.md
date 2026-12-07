@@ -13,22 +13,24 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript | сторінки, на яких Customer оформлює замовлення, а Operator працює з чергою; жодних бізнес-правил |
+| **API** | Python | усі бізнес-правила: перевірка замовлення, життєвий цикл `PrintOrder`, розмова з Payment Provider |
+| **Database** | SQLite | усе, що система має пам'ятати: замовлення, позиції друку, формати паперу, оплати, людей |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — The order is stored before the payment is requested
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** У UC1 Place Print Order система має отримати оплату від Payment Provider (кроки 6–7). Це зовнішня система: вона може відхилити оплату (extension 7a) або не відповісти (7b). Use case вимагає, щоб у цих випадках замовлення лишилося зі статусом `Submitted`, а Customer міг повторити оплату. Payment Provider може також відповісти із запізненням, коли замовлення вже скасувалося за таймером (знахідка F1 у Лабі 3).
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** API спочатку записує `PrintOrder` зі статусом `Submitted` разом з його позиціями друку в одній транзакції (крок 5) і лише потім просить оплату в Payment Provider (крок 6). Після підтвердження API в одній транзакції ставить статус `Paid` і записує `Payment`.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ Замовлення не губиться, навіть якщо Payment Provider не працює або відхиляє оплату: Customer його бачить і може повторити оплату.
+- ✓ Запізнілу оплату можна зіставити із замовленням, бо воно вже є в базі (F1).
+- ✗ Накопичуються неоплачені замовлення `Submitted`; їх треба скасовувати за таймером (BR-3), тобто ще одна задача в API.
+- ✗ Два окремі записи (створення, потім оплата): якщо API зупиниться між ними, гроші списані, а статус лишився `Submitted`; такі випадки треба звіряти з Payment Provider.
+- ✗ Підтвердження після скасування треба повертати грошима (перехід `Cancelled → Cancelled` з `refund` у Лабі 3).
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Просити оплату першою, а замовлення зберігати лише після успіху: простіше й без неоплачених замовлень, але якщо запис у базу не вдасться після списання грошей, Customer заплатить за замовлення, якого немає, а при відсутності відповіді (7b) не лишається сліду, до якого можна прив'язати запізнілу оплату. Оплата на сторінці провайдера з вебхуком про результат: надійніше, але потрібні додатковий ендпоінт і перевірка підпису, для одного кампусу це зайве.
