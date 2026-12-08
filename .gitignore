@@ -1,3 +1,19 @@
+# SQLite databases
 print_shop.db
 *.db
+*.sqlite
+*.sqlite3
+
+# Python cache
 __pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
